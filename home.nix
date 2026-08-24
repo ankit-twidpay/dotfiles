@@ -16,6 +16,7 @@ in
     jq        # json on the command line
     lazygit
     neovim
+    nodejs    # provides node + npx for MCP servers (atlassian mcp-remote, google-docs-mcp)
     # the font everything renders in
     nerd-fonts.hack
   ];
@@ -28,6 +29,10 @@ in
     syntaxHighlighting.enable = true;  # commands turn green when valid
     initContent = ''
       bindkey '^f' autosuggest-accept
+
+      # Machine-local aliases/overrides (SSH hosts, infra IPs, keys).
+      # Kept out of this public repo. See ~/.zshrc.local.
+      [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
     '';
     shellAliases = {
       ".." = "cd ..";
@@ -37,6 +42,8 @@ in
       m = "git switch main";
       cc = "claude --dangerously-skip-permissions";
       co = "codex --full-auto";
+      python = "python3";
+      "clear-all-logs" = "cd ~/sites/twid_merchant && rm -f storage/logs/*.log; cd ~/sites/twid_api && rm -f storage/logs/*.log; cd ~/sites/twid_tasks && rm -f storage/logs/*.log; cd ~/sites/twid_system && rm -f storage/logs/*.log";
     };
   };
 
@@ -62,6 +69,10 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
+  # Kiro MCP config. Secret-free: it references ${GOOGLE_CLIENT_ID}/${GOOGLE_CLIENT_SECRET},
+  # which are exported from ~/.zshrc.local (local-only, never committed).
+  home.file.".kiro/settings/mcp.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.kiro/settings/mcp.json";
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
