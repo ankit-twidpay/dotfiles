@@ -40,16 +40,19 @@
       "awscli"
       "mysql"
       "pv"
+      "gh"
     ];
     casks = [
       "wezterm"
       "claude-code"
       "kiro-cli"
+      "codex"
       "bitwarden"
       "tableplus"
       "docker-desktop"
       "slack"
       "github"
+      "visual-studio-code"
     ];
   };
 }
