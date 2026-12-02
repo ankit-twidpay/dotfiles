@@ -30,6 +30,9 @@ in
     initContent = ''
       bindkey '^f' autosuggest-accept
 
+      # aws-mfa <code>: refresh the AWS MFA session profile (see the file).
+      [ -f "$HOME/.config/zsh/aws-mfa.zsh" ] && source "$HOME/.config/zsh/aws-mfa.zsh"
+
       # Machine-local aliases/overrides (SSH hosts, infra IPs, keys).
       # Kept out of this public repo. See ~/.zshrc.local.
       [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
@@ -67,6 +70,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
   home.file.".config/herdr".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
+  home.file.".config/zsh/aws-mfa.zsh".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/zsh/aws-mfa.zsh";
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
   # Kiro MCP config. Secret-free: it references ${GOOGLE_CLIENT_ID}/${GOOGLE_CLIENT_SECRET},
